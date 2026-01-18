@@ -1,0 +1,86 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Zero-Trust ER Diagram (Professional)">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1"
+      connect="1" arrows="1" fold="1" page="1" pageScale="1"
+      pageWidth="1600" pageHeight="1000">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- USER -->
+        <mxCell id="user" value="<b>USER</b><hr/>PK user_id<br/>username<br/>email<br/>password_hash<br/>role<br/>status<br/>created_at"
+          style="shape=table;startSize=30;container=1;childLayout=stackLayout;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;"
+          vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="260" height="260" as="geometry"/>
+        </mxCell>
+
+        <!-- JWT_TOKEN -->
+        <mxCell id="jwt" value="<b>JWT_TOKEN</b><hr/>PK jti<br/>FK user_id<br/>issued_at<br/>expires_at<br/>is_blacklisted"
+          style="shape=table;startSize=30;container=1;childLayout=stackLayout;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;"
+          vertex="1" parent="1">
+          <mxGeometry x="420" y="80" width="280" height="220" as="geometry"/>
+        </mxCell>
+
+        <!-- DEVICE_FINGERPRINT -->
+        <mxCell id="device" value="<b>DEVICE_FINGERPRINT</b><hr/>PK device_id<br/>FK user_id<br/>fingerprint_hash<br/>trusted<br/>last_seen"
+          style="shape=table;startSize=30;container=1;childLayout=stackLayout;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;"
+          vertex="1" parent="1">
+          <mxGeometry x="760" y="80" width="300" height="220" as="geometry"/>
+        </mxCell>
+
+        <!-- AUDIT_LOG -->
+        <mxCell id="audit" value="<b>AUDIT_LOG</b><hr/>PK audit_id<br/>FK user_id<br/>endpoint<br/>http_method<br/>ip_address<br/>user_agent<br/>risk_score<br/>decision<br/>status_code<br/>timestamp"
+          style="shape=table;startSize=30;container=1;childLayout=stackLayout;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;"
+          vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="320" height="340" as="geometry"/>
+        </mxCell>
+
+        <!-- RISK_ASSESSMENT -->
+        <mxCell id="risk" value="<b>RISK_ASSESSMENT</b><hr/>PK risk_id<br/>FK audit_id<br/>behavioral_score<br/>environmental_score<br/>contextual_score<br/>total_risk_score<br/>threat_flag"
+          style="shape=table;startSize=30;container=1;childLayout=stackLayout;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;"
+          vertex="1" parent="1">
+          <mxGeometry x="460" y="440" width="320" height="260" as="geometry"/>
+        </mxCell>
+
+        <!-- ROLE_PERMISSION -->
+        <mxCell id="role" value="<b>ROLE_PERMISSION</b><hr/>PK permission_id<br/>role<br/>endpoint<br/>method"
+          style="shape=table;startSize=30;container=1;childLayout=stackLayout;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;"
+          vertex="1" parent="1">
+          <mxGeometry x="840" y="460" width="300" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- Relationships (Crow's Foot style labels) -->
+        <mxCell id="r1" value="1 ──< issues"
+          style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1"
+          source="user" target="jwt">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r2" value="1 ──< owns"
+          style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1"
+          source="user" target="device">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r3" value="1 ──< generates"
+          style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1"
+          source="user" target="audit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r4" value="1 ── 1 evaluates"
+          style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1"
+          source="audit" target="risk">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r5" value="controls access"
+          style="endArrow=block;html=1;strokeWidth=2;dashed=1;" edge="1" parent="1"
+          source="role" target="audit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
